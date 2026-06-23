@@ -8,8 +8,8 @@ class Entity(BaseModel):
 
 class DocumentChunk(BaseModel):
     content: str
-    entities: List[Entity] = []
-    metadata: Dict = {}
+    entities: List[Entity] = Field(default_factory=list)
+    metadata: Dict = Field(default_factory=dict)
 
 class GraphData(BaseModel):
     nodes: List[Dict]

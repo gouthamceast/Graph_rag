@@ -1,6 +1,6 @@
 import networkx as nx
 import community as community_louvain
-from typing import List
+from typing import Dict, List
 from .models import DocumentChunk
 
 def build_entity_graph(chunks: List[DocumentChunk]):
@@ -17,9 +17,12 @@ def build_entity_graph(chunks: List[DocumentChunk]):
                 else:
                     G.add_edge(u, v, weight=1)
     
+    if G.number_of_nodes() == 0:
+        return G, {}
+
     # Community Detection
     partition = community_louvain.best_partition(G)
-    communities = {}
+    communities: Dict[int, List[str]] = {}
     for node, comm_id in partition.items():
         communities.setdefault(comm_id, []).append(node)
         
