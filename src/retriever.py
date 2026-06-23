@@ -1,5 +1,4 @@
 from rank_bm25 import BM25Okapi
-from sentence_transformers import SentenceTransformer
 import numpy as np
 from sklearn.metrics.pairwise import cosine_similarity
 
@@ -11,6 +10,7 @@ class HybridRetriever:
         tokenized_corpus = [doc.split(" ") for doc in self.contents]
         self.bm25 = BM25Okapi(tokenized_corpus)
         # Dense
+        from sentence_transformers import SentenceTransformer
         self.model = SentenceTransformer('all-MiniLM-L6-v2')
         self.chunk_embeddings = self.model.encode(self.contents)
 

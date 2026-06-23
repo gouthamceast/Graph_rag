@@ -2,7 +2,6 @@ import spacy
 import networkx as nx
 import community as community_louvain
 from rank_bm25 import BM25Okapi
-from sentence_transformers import SentenceTransformer
 import numpy as np
 from typing import List, Dict, Any, Tuple
 from models import Entity, Relationship, DocumentChunk, GraphData
@@ -20,6 +19,7 @@ class GraphRAGEngine:
             os.system("python -m spacy download en_core_web_sm")
             self.nlp = spacy.load("en_core_web_sm")
             
+        from sentence_transformers import SentenceTransformer
         self.embedder = SentenceTransformer(model_name)
         self.graph = nx.Graph()
         self.chunks: List[DocumentChunk] = []
