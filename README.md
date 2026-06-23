@@ -90,6 +90,17 @@ Expected UI behavior:
 - A success message appears when indexing is done.
 - The retrieval panel shows relevant passages from the document.
 - The community panel shows grouped entities from the graph.
+- An entity graph visualization appears below the indexing summary.
+
+## Demo file sequence
+
+To walk through the project in a demo, open these files in order:
+
+1. `app.py` — entrypoint and main Streamlit interface.
+2. `src/processor.py` — text chunking and entity extraction logic.
+3. `src/graph_builder.py` — graph construction and community detection.
+4. `src/graph_viz.py` — graph visualization utility.
+5. `src/retriever.py` — BM25 + embedding retrieval.
 
 ## Notes on `uv` environment
 

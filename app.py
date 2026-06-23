@@ -3,6 +3,7 @@ from PyPDF2 import PdfReader
 from src.processor import process_text
 from src.graph_builder import build_entity_graph
 from src.retriever import HybridRetriever
+from src.graph_viz import graph_to_dot
 
 st.set_page_config(page_title="Graph RAG Explorer", layout="wide")
 
@@ -39,6 +40,13 @@ if uploaded_file:
 
         st.success("Indexing Complete!")
         st.write(f"Processed {len(chunks)} chunks with {graph.number_of_nodes()} extracted entities.")
+
+        if graph.number_of_nodes() > 0:
+            st.subheader("Entity Graph")
+            dot = graph_to_dot(graph, communities)
+            st.graphviz_chart(dot)
+        else:
+            st.info("No entity graph was built because the document did not contain supported named entities.")
 
         query = st.text_input("Ask a question about the document:")
 
